@@ -15,6 +15,8 @@ toolbox.decorate("select", self.recalcuate_fitness())
 The recalculation function is pretty simple too:
 <pre>
 <code>
+Def recalcuate_fitness(self):
+
         def decorator(func):
             def wrapper(*args, **kargs):
 
