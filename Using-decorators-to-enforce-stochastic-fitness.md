@@ -15,25 +15,25 @@ toolbox.decorate("select", self.recalcuate_fitness())
 The recalculation function is pretty simple too:
 <pre>
 <code>
-Def recalcuate_fitness(self):
+def recalcuate_fitness(self):
 
-        def decorator(func):
-            def wrapper(*args, **kargs):
+   def decorator(func):
+       def wrapper(*args, **kargs):
 
-                # first deleted all the fitness values
-                pop = args[0]
-                for ind in pop:
-                    del ind.fitness.values
+           # first deleted all the fitness values
+           pop = args[0]
+           for ind in pop:
+               del ind.fitness.values
 
-                # then recalculate fitness
-                fitnesses = self.toolbox.map(self.toolbox.evaluate, pop)
-                for ind, fit in zip(pop, fitnesses):
-                    ind.fitness.values = fit
+           # then recalculate fitness
+           fitnesses = toolbox.map(toolbox.evaluate, pop)
+           for ind, fit in zip(pop, fitnesses):
+               ind.fitness.values = fit
 
-                # the apply the function and return
-                return func(*args, **kargs)
-            return wrapper
-        return decorator
+           # the apply the function and return
+           return func(*args, **kargs)
+       return wrapper
+   return decorator
 </code>
 </pre>
 I don't know if this is optimal, but it works very well!
